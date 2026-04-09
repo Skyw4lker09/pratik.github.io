@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P Pratik Kumar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --surface: #EDEAE2;
+    --card: #FAFAF7;
+    --border: #D8D3C8;
+    --text: #1A1915;
+    --muted: #6B6760;
+    --accent: #2D4A3E;
+    --accent2: #8B4513;
+    --purple: #4A3F6B;
+    --teal: #1D6A5A;
+    --coral: #B8532A;
+    --blue: #1E4A7A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  .wrapper { max-width: 860px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .header-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .name-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .name-block h1 em { font-style: italic; color: var(--accent); }
+  .name-block .role {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .contact-block { text-align: right; }
+  .contact-block a, .contact-block span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .contact-block a:hover { color: var(--accent); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .stat {
+    background: var(--card);
+    padding: 20px 20px 16px;
+    text-align: center;
+  }
+  .stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat .label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav button {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .card h3 { font-family: 'DM Serif Display', serif; font-size: 19px; color: var(--text); line-height: 1.2; }
+  .card .meta { font-size: 12px; color: var(--muted); margin: 4px 0 10px; font-family: 'DM Mono', monospace; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* YEAR BADGE */
+  .year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* CGPA BADGE */
+  .cgpa {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: #EBF0EB;
+    color: var(--teal);
+    border: 1px solid #B8D4B8;
+    white-space: nowrap;
+  }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+  .tag.p { background: #EDE9F5; color: var(--purple); border-color: #C5BBE0; }
+  .tag.t { background: #E5F2EE; color: var(--teal); border-color: #A8D4C8; }
+  .tag.b { background: #E5EDF5; color: var(--blue); border-color: #A8C0D8; }
+  .tag.c { background: #F5EBE5; color: var(--coral); border-color: #D8B8A0; }
+  .tag.g { background: var(--surface); color: var(--muted); border-color: var(--border); }
+
+  /* SKILLS GRID */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .skill-group h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* AWARDS */
+  .award-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .award-item:last-child { border-bottom: none; }
+  .award-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .award-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .award-item strong { color: var(--text); font-weight: 600; }
+
+  /* ABOUT PROSE */
+  .about-intro {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 28px;
+    max-width: 620px;
+  }
+  .about-intro em { font-style: italic; color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 64px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer span { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .contact-block { text-align: left; }
+    nav { overflow-x: auto; }
+    nav button { padding: 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="header-inner">
+      <div class="name-block">
+        <h1>P Pratik <em>Kumar</em></h1>
+        <div class="role">MSc Computer Science &nbsp;·&nbsp; AI &amp; Machine Learning</div>
+      </div>
+      <div class="contact-block">
+        <a href="mailto:kumarprabhu1702@gmail.com">kumarprabhu1702@gmail.com</a>
+        <span>+91 7982973499</span>
+        <span>Chennai, India</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat"><div class="num">6</div><div class="label">Projects</div></div>
+    <div class="stat"><div class="num">8.15</div><div class="label">Current CGPA</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">Conference paper</div></div>
+    <div class="stat"><div class="num">3+</div><div class="label">Certifications</div></div>
+  </div>
+
+  <nav>
+    <button class="active" onclick="show('about',this)">About</button>
+    <button onclick="show('projects',this)">Projects</button>
+    <button onclick="show('education',this)">Education</button>
+    <button onclick="show('skills',this)">Skills</button>
+    <button onclick="show('awards',this)">Awards</button>
+  </nav>
+
+  <!-- ABOUT -->
+  <div id="about" class="section active">
+    <p class="about-intro">I build intelligent systems — from <em>NLP pipelines</em> to predictive web apps — and bridge machine learning research with practical engineering.</p>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Background</h3>
+      <p>Currently pursuing MSc Computer Science at Loyola College, Chennai (2025–2027), following a BCA from GGSIPU New Delhi (2021–2024). My work spans data science, deep learning, quantum computing research, and full-stack ML deployment. I'm also a national-level Table Tennis player, which has shaped my discipline and decision-making under pressure.</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h3 style="margin-bottom:10px">Languages spoken</h3>
+      <p>English &nbsp;·&nbsp; Hindi &nbsp;·&nbsp; Tamil</p>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects" class="section">
+    <div class="card">
+      <div class="card-header">
+        <h3>Analytic Comparison of Bits and Qubits</h3>
+        <span class="year">2026</span>
+      </div>
+      <div class="meta">Conference paper · NIAC 2026</div>
+      <p>Research paper presented at the National Conference on Innovations and Advancements in Computational Science. Navigated the classical-to-quantum computing transition, exploring superposition and entanglement as theoretical computational advantages.</p>
+      <div class="tags"><span class="tag p">Quantum Computing</span><span class="tag p">Research</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Sentiment Analysis on Social Media</h3>
+        <span class="year">2025</span>
+      </div>
+      <div class="meta">NLP · Machine Learning Pipeline</div>
+      <p>End-to-end ML pipeline classifying social media text into positive, negative, and neutral sentiments. Used TF-IDF vectorization, tokenization, and stopword removal. Trained SVM and Naive Bayes classifiers.</p>
+      <div class="tags"><span class="tag t">Python</span><span class="tag t">NLTK</span><span class="tag t">Scikit-Learn</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Weather Application</h3>
+        <span class="year">2024</span>
+      </div>
+      <div class="meta">Desktop GUI · Java</div>
+      <p>Desktop GUI app displaying real-time weather forecasts via RESTful open-source APIs. Implemented OOP design principles for a modular, maintainable architecture with dynamic JSON data rendering.</p>
+      <div class="tags"><span class="tag b">Java</span><span class="tag b">Swing</span><span class="tag b">REST API</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>House Price Prediction Web App</h3>
+        <span class="year">2023</span>
+      </div>
+      <div class="meta">Predictive ML · Flask</div>
+      <p>Predictive web app estimating real estate prices using Multiple Linear Regression and Random Forest. Backend REST API serves model predictions directly to users through a clean interface.</p>
+      <div class="tags"><span class="tag c">Python</span><span class="tag c">Scikit-Learn</span><span class="tag c">Flask</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Movie Rating Sentiment Analysis</h3>
+        <span class="year">2023</span>
+      </div>
+      <div class="meta">Deep Learning · NLP</div>
+      <p>Sentiment classification for movie reviews using Word2Vec embeddings and a neural network to capture context and sequence. Tuned specifically for the domain of film criticism.</p>
+      <div class="tags"><span class="tag t">Python</span><span class="tag t">TensorFlow</span><span class="tag t">NLP</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>YouTube Statistic Analysis</h3>
+        <span class="year">2022</span>
+      </div>
+      <div class="meta">EDA · Data Visualization</div>
+      <p>Large-scale YouTube dataset analysis extracting engagement insights from trending videos. Built interactive dashboards to visualize view-to-like ratios and category trends.</p>
+      <div class="tags"><span class="tag b">Python</span><span class="tag b">Pandas</span><span class="tag b">PowerBI</span></div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div id="education" class="section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Loyola College, Chennai</h3>
+          <div class="meta">MSc Computer Science · Jun 2025 – May 2027</div>
+        </div>
+        <span class="cgpa">CGPA 8.15 / 10</span>
+      </div>
+      <p>Design and Analysis of Algorithms · Advanced Java Programming · Digital Forensics &amp; Cybersecurity · Machine Learning · Modern Software Engineering · Research Methodology · Digital Image Processing</p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>GGSIPU, New Delhi</h3>
+          <div class="meta">BCA · Aug 2021 – Jun 2024</div>
+        </div>
+        <span class="cgpa">CGPA 8.53 / 10</span>
+      </div>
+      <p>Object Oriented Programming · Databases · Discrete Mathematics · Data Structures &amp; Algorithms · Operating Systems · Computer Networks · Data Science · Machine Learning · Data Mining</p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="section">
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="tags" style="margin-top:0"><span class="tag p">Python</span><span class="tag p">C/C++</span><span class="tag p">Java</span><span class="tag p">SQL</span><span class="tag p">JavaScript</span><span class="tag p">.NET</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>AI / ML</h4>
+        <div class="tags" style="margin-top:0"><span class="tag t">TensorFlow</span><span class="tag t">Keras</span><span class="tag t">PyTorch</span><span class="tag t">Scikit-Learn</span><span class="tag t">LangChain</span><span class="tag t">Qiskit</span><span class="tag t">OpenCV</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Data &amp; Visualization</h4>
+        <div class="tags" style="margin-top:0"><span class="tag b">Pandas</span><span class="tag b">Seaborn</span><span class="tag b">Matplotlib</span><span class="tag b">PyPlot</span><span class="tag b">Tableau</span><span class="tag b">PowerBI</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Frameworks &amp; Cloud</h4>
+        <div class="tags" style="margin-top:0"><span class="tag c">AWS</span><span class="tag c">Flask</span><span class="tag c">Django</span><span class="tag c">Streamlit</span><span class="tag c">Google Colab</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AWARDS -->
+  <div id="awards" class="section">
+    <div class="card">
+      <div class="award-item">
+        <div class="award-dot" style="background:var(--purple)"></div>
+        <p><strong>Data Science &amp; Generative AI Bootcamp</strong> — Extensive training in Python, SQL, NLP, Deep Learning, and Agentic AI Systems</p>
+      </div>
+      <div class="award-item">
+        <div class="award-dot" style="background:var(--teal)"></div>
+        <p><strong>Advanced Python &amp; Machine Learning</strong> — Certified by Shape My Skills</p>
+      </div>
+      <div class="award-item">
+        <div class="award-dot" style="background:var(--blue)"></div>
+        <p><strong>Conference Paper · NIAC 2026</strong> — Presented "Analytic Comparison of Bits and Qubits" at the National Conference on Innovations and Advancements in Computational Science</p>
+      </div>
+      <div class="award-item">
+        <div class="award-dot" style="background:var(--coral)"></div>
+        <p><strong>MSSC 2025</strong> — MATLAB-based Solutions for Smart Cities, organized by the Dept of Mechanical Engineering, NSUT West Campus</p>
+      </div>
+      <div class="award-item">
+        <div class="award-dot" style="background:#B8860B"></div>
+        <p><strong>National-Level Table Tennis Player</strong> — Discipline, leadership, and rapid decision-making through competitive sports</p>
+      </div>
+      <div class="award-item" style="border-bottom:none">
+        <div class="award-dot" style="background:#3B6D11"></div>
+        <p><strong>Event Organizer</strong> — Coordinated college sports events and coding hackathons</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>P Pratik Kumar · 2026</span>
+    <span>kumarprabhu1702@gmail.com</span>
+  </footer>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
